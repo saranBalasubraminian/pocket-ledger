@@ -1,5 +1,7 @@
 # Pocket Ledger
 
+**[▶ Play it live](https://saranbalasubraminian.github.io/pocket-ledger/)**
+
 An arcade-style expense tracker for students. Log what you spend in a couple of taps, give each category a monthly budget, and watch your **Budget HP** drain like a health bar. Everything stays on your device.
 
 ![Pocket Ledger screenshot](docs/screenshot.png)
