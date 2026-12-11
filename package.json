@@ -4,6 +4,6 @@
   "description": "Arcade-style student expense tracker. No dependencies.",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "start": "python -m http.server 8000 -d web"
+    "start": "python -m http.server 8000 --bind 127.0.0.1 -d web"
   }
 }
