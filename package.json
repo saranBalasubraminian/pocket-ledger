@@ -1,0 +1,9 @@
+{
+  "name": "pocket-ledger",
+  "private": true,
+  "description": "Arcade-style student expense tracker. No dependencies.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "python -m http.server 8000 -d web"
+  }
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Ledger</title>
+<meta name="description" content="An arcade-style expense tracker for students. Log spending, set budgets, see where the money goes. Data stays on your device.">
+<meta name="theme-color" content="#07080f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="cabinet">
+  <header class="marquee">
+    <h1><span class="coin-icon" aria-hidden="true"></span>POCKET<b>LEDGER</b></h1>
+    <nav class="month" aria-label="Month">
+      <button id="prev" class="px-btn icon" aria-label="Previous month">◀</button>
+      <span id="month-label" aria-live="polite">---</span>
+      <button id="next" class="px-btn icon" aria-label="Next month">▶</button>
+    </nav>
+    <div class="top-actions">
+      <button id="sound-btn" class="px-btn icon" aria-pressed="true" aria-label="Sound on">♪</button>
+      <button id="settings-btn" class="px-btn icon" aria-label="Settings">⚙</button>
+    </div>
+  </header>
+
+  <p id="storage-warning" class="banner" hidden>Your browser blocked storage: entries will be lost when you close this tab.</p>
+
+  <section class="hud" aria-label="This month">
+    <div class="stat"><span class="k">SPENT</span><span class="v" id="hud-spent">₹0</span></div>
+    <div class="stat"><span class="k" id="hud-left-k">LEFT</span><span class="v" id="hud-left">--</span><span class="s" id="hud-left-s">no budget set</span></div>
+    <div class="stat"><span class="k">PER DAY</span><span class="v" id="hud-day">--</span><span class="s" id="hud-day-s"></span></div>
+    <div class="stat"><span class="k">ENTRIES</span><span class="v" id="hud-count">0</span></div>
+  </section>
+
+  <main class="grid">
+    <section class="panel add-panel">
+      <h2 id="form-title">INSERT EXPENSE</h2>
+      <form id="form" autocomplete="off" novalidate>
+        <label class="amount-row">
+          <span class="sym" id="form-sym">₹</span>
+          <input id="amount" name="amount" inputmode="decimal" placeholder="0" aria-label="Amount" maxlength="14">
+        </label>
+        <div class="cats" id="cats" role="radiogroup" aria-label="Category"></div>
+        <div class="row">
+          <input id="note" name="note" placeholder="Note (optional)" aria-label="Note" maxlength="120">
+          <input id="date" name="date" type="date" aria-label="Date" required>
+        </div>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <div class="row actions">
+          <button type="submit" class="px-btn primary" id="submit">+ ADD</button>
+          <button type="button" class="px-btn" id="cancel-edit" hidden>CANCEL</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel alerts-panel" id="alerts-panel" hidden>
+      <h2 class="blink-title">⚠ WARNING</h2>
+      <ul id="alerts"></ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>BUDGET HP</h2><button class="px-btn small" id="edit-budgets">EDIT</button></div>
+      <ul class="hp-list" id="budgets"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>WHERE IT WENT</h2>
+      <div class="donut-wrap"><div id="donut"></div><ul class="legend" id="legend"></ul></div>
+    </section>
+
+    <section class="panel wide">
+      <h2>DAILY SPEND</h2>
+      <div id="bars" class="bars"></div>
+      <div class="bars-axis"><span>1</span><span id="bars-last">31</span></div>
+    </section>
+
+    <section class="panel wide">
+      <h2>SPEND LOG</h2>
+      <div id="log"></div>
+    </section>
+  </main>
+
+  <footer>
+    <button class="px-btn small" id="export">EXPORT CSV</button>
+    <span>Your data stays on this device. Nothing is uploaded.</span>
+  </footer>
+</div>
+
+<dialog id="budget-dialog">
+  <form method="dialog" id="budget-form">
+    <h2>SET MONTHLY BUDGETS</h2>
+    <p class="hint">Leave a box empty for no budget. Budgets apply to every month.</p>
+    <div id="budget-fields" class="budget-fields"></div>
+    <p class="form-error" id="budget-error" role="alert"></p>
+    <div class="row actions">
+      <button class="px-btn primary" value="save">SAVE</button>
+      <button class="px-btn" value="cancel" formnovalidate>CANCEL</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="settings-dialog">
+  <form method="dialog">
+    <h2>SETTINGS</h2>
+    <label class="field">Currency
+      <select id="currency">
+        <option value="INR">₹ Indian rupee</option>
+        <option value="USD">$ US dollar</option>
+        <option value="EUR">€ Euro</option>
+        <option value="GBP">£ British pound</option>
+      </select>
+    </label>
+    <label class="field check"><input type="checkbox" id="sound"> Arcade sounds</label>
+    <div class="danger">
+      <button type="button" class="px-btn danger-btn" id="erase">ERASE ALL ENTRIES</button>
+    </div>
+    <div class="row actions"><button class="px-btn primary" value="close">DONE</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden><span id="toast-text"></span><button class="px-btn small" id="toast-undo">UNDO</button></div>
+
+<script src="ledger.js"></script>
+<script src="charts.js"></script>
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
